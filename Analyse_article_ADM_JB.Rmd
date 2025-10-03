@@ -1,5 +1,36 @@
 ---
 title: "Analyse_article_ADM_JB"
-output: html_notebook
+author: "Julie_Boudrie_M1_MFA"
+output: html_document
 ---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+[Getting ready]
+
+```{r}
+library(dada2)
+packageVersion("dada2")
+```
+```{r}
+path <- "~/Analyse_article_ADM_JB/DATA_article_JB"
+list.files(path)
+```
+```{r}
+fnFs <- sort(list.files(path, pattern="_1.fastq$", full.names = TRUE))
+fnRs <- sort(list.files(path, pattern="_2.fastq$", full.names = TRUE))
+sample.names <- sapply(strsplit(basename(fnFs), "_"), `[`, 1)
+```
+
+[Inspect read quality profile]
+
+```{r}
+plotQualityProfile(fnFs[1:2])
+```
+
+```{r}
+plotQualityProfile(fnRs[1:2])
+```
 
